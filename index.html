@@ -1639,7 +1639,10 @@ if (emailRaw && !isValidEmail(emailRaw)) {
     return;
   }
   if ((type === 'grooming' || type === 'boarding') && !formData.agreePhotoCommercial) {
-    alert('請選擇：同意或不同意「無償給店家拍攝並上傳公開網路分享及商用」');
+    const photoLabel = type === 'grooming'
+      ? '貓咪無償給店家拍攝並上傳公開網路分享'
+      : '無償給店家拍攝並上傳公開網路分享及商用';
+    alert(`請選擇：同意或不同意「${photoLabel}」`);
     return;
   }
   if (type === 'grooming' && !formData.groomingChuruConsent) {
@@ -2878,8 +2881,7 @@ return;
   <label className="text-[12px] font-bold text-sub ml-1 mb-2 block uppercase tracking-wider">單項加購 (可複選)</label>
   <div className="flex flex-wrap gap-2">
     {[
-      { label: '剪指甲/剃腳底毛', price: '$150' },
-      { label: '清耳朵', price: '$50' },
+      { label: '刷牙', price: '$200' },
       { label: '廢毛處理/拆結', price: '$200~$500' },
       { label: '局部去油', price: '$200起' },
       { label: '碳酸浴', price: '$250起' },
@@ -2899,6 +2901,11 @@ return;
       </button>
     ))}
   </div>
+  {Array.isArray(formData.groomingAddons) && formData.groomingAddons.includes('刷牙') && (
+    <div className="note-box mt-3">
+      <span className="text-red-600 font-bold">需自備牙刷牙膏</span>
+    </div>
+  )}
 </div>
 
     {/* ✅ 體重加價 */}
@@ -3261,7 +3268,7 @@ return;
 {(type === 'grooming') && (
   <div className={`w-full p-4 rounded-2xl border-2 ${isMissing('photoCommercial') ? 'border-red-200 bg-red-50/40' : 'border-milk-soft bg-white'}`}>
     <p className="font-bold text-sm text-ink leading-relaxed mb-3">
-      無償給店家拍攝並上傳公開網路分享及商用
+      貓咪無償給店家拍攝並上傳公開網路分享
       <span className="text-red-500"> *</span>
     </p>
     <div className="grid grid-cols-2 gap-2">
